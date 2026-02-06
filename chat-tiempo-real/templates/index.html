@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat en Tiempo Real</title>
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS personalizado -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Modal de bienvenida para ingresar nombre -->
+    <div class="modal fade" id="usernameModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title">Bienvenido al Chat</h5>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="usernameInput" class="form-label">Ingresa tu nombre</label>
+                        <input type="text" class="form-control" id="usernameInput" placeholder="Tu nombre..." maxlength="20">
+                        <div class="invalid-feedback">
+                            Por favor ingresa un nombre válido
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-primary" id="btnSetUsername">
+                        <i class="fas fa-check me-2"></i>Continuar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contenedor principal -->
+    <div class="container-fluid h-100">
+        <div class="row h-100">
+            <!-- Sidebar - Lista de salas -->
+            <div class="col-md-3 col-lg-2 sidebar p-0">
+                <div class="sidebar-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-comments me-2"></i>Salas de Chat
+                    </h5>
+                </div>
+                
+                <!-- Botón crear sala -->
+                <div class="p-3">
+                    <button class="btn btn-create-room w-100" data-bs-toggle="modal" data-bs-target="#createRoomModal">
+                        <i class="fas fa-plus me-2"></i>Crear Sala
+                    </button>
+                </div>
+                
+                <!-- Lista de salas -->
+                <div class="rooms-list" id="roomsList">
+                    <!-- Las salas se cargarán dinámicamente -->
+                </div>
+            </div>
+
+            <!-- Área de chat -->
+            <div class="col-md-9 col-lg-10 chat-area p-0">
+                <!-- Header del chat -->
+                <div class="chat-header">
+                    <div class="d-flex align-items-center">
+                        <div class="room-avatar me-3">
+                            <i class="fas fa-hashtag"></i>
+                        </div>
+                        <div>
+                            <h6 class="mb-0" id="currentRoomName">Selecciona una sala</h6>
+                            <small class="text-muted" id="currentUsername"></small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Área de mensajes -->
+                <div class="messages-container" id="messagesContainer">
+                    <div class="welcome-message">
+                        <i class="fas fa-comment-dots fa-3x mb-3"></i>
+                        <h5>¡Bienvenido!</h5>
+                        <p class="text-muted">Selecciona o crea una sala para comenzar a chatear</p>
+                    </div>
+                </div>
+
+                <!-- Input de mensaje -->
+                <div class="message-input-container">
+                    <form id="messageForm" class="d-flex align-items-center">
+                        <input 
+                            type="text" 
+                            class="form-control message-input" 
+                            id="messageInput" 
+                            placeholder="Escribe un mensaje..." 
+                            disabled
+                            maxlength="500"
+                        >
+                        <button type="submit" class="btn btn-send ms-2" disabled id="btnSend">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para crear sala -->
+    <div class="modal fade" id="createRoomModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title">Crear Nueva Sala</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="roomNameInput" class="form-label">Nombre de la sala</label>
+                        <input type="text" class="form-control" id="roomNameInput" placeholder="Ej: Equipo de desarrollo" maxlength="50">
+                        <div class="invalid-feedback">
+                            Por favor ingresa un nombre válido
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" id="btnCreateRoom">
+                        <i class="fas fa-plus me-2"></i>Crear Sala
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap Bundle con Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Socket.IO -->
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    
+    <!-- JavaScript personalizado -->
+    <script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+</body>
+</html>
